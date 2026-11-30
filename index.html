@@ -18,8 +18,8 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1624;--card:#13233a;--ink:#e8eef7;--mute:#9db0c7;--brand:#12355B;--brand-ink:#e8eef7;--line:#25395a;--soft:#162a46;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c1624;--card:#13233a;--ink:#e8eef7;--mute:#9db0c7;--brand:#12355B;--brand-ink:#e8eef7;--line:#25395a;--soft:#162a46;color-scheme:dark}
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.8;font-size:17px;overflow-x:hidden}
+html{overflow-x:hidden;overflow-x:clip;max-width:100%;scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.8;font-size:17px;overflow-x:hidden;overflow-x:clip;max-width:100%;position:relative}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
 h1,h2,h3{font-family:var(--f-head);line-height:1.35;margin:0;color:var(--brand-ink)}
 p{margin:0}
@@ -162,6 +162,8 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 .phone:hover{animation-play-state:paused}
 .rv.rv{transition:opacity .8s ease,translate .8s cubic-bezier(.2,.7,.2,1),transform .3s,background .3s,box-shadow .3s,border-color .3s,color .3s}
 @media(prefers-reduced-motion:reduce){*:not(.track){animation:none!important;scroll-behavior:auto!important}.rv{--x:30px!important}}
+main{overflow-x:hidden;overflow-x:clip}
+@media(max-width:600px){.rv{translate:calc(var(--x,80px)/2) 0}.rv.in{translate:0 0}}
 </style>
 </head>
 <body>
@@ -244,6 +246,13 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 <a class="fab wa" href="https://wa.me/201282510857" aria-label="تواصل عبر واتساب"><svg><use href="#wa"/></svg></a>
 
 <script>
+(function(){
+  try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
+  try{if(location.hash){history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
+  function top0(){window.scrollTo({top:0,left:0,behavior:"instant"})}
+  top0();
+  window.addEventListener("load",function(){top0();setTimeout(top0,60)});
+})();
 (function(){
   var msg="السلام عليكم، أرغب في موقع تعريفي لمؤسستي";
   document.querySelectorAll("a.wa").forEach(function(a){a.href="https://wa.me/201282510857?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener"});
